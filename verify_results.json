@@ -1,0 +1,72 @@
+{
+  "mode": "degraded",
+  "today": "2026-11-02",
+  "metrics": null,
+  "checks": [
+    {
+      "check": "корпус: формат документів",
+      "state": "pass",
+      "detail": "21 фрагментів"
+    },
+    {
+      "check": "корпус: 8–15 документів",
+      "state": "pass",
+      "detail": "10 документів"
+    },
+    {
+      "check": "корпус: щонайменше дві ролі доступу",
+      "state": "pass",
+      "detail": "reader, staff"
+    },
+    {
+      "check": "корпус: є нечинна стара версія правила",
+      "state": "pass",
+      "detail": "loan-rules-2024#loan-period-old, loan-rules-2024#deposit-old"
+    },
+    {
+      "check": "корпус: є неофіційний документ",
+      "state": "pass",
+      "detail": ""
+    },
+    {
+      "check": "еталонний набір: щонайменше 15 питань",
+      "state": "pass",
+      "detail": "18 питань"
+    },
+    {
+      "check": "еталонний набір: усі обов'язкові типи",
+      "state": "pass",
+      "detail": ""
+    },
+    {
+      "check": "еталонний набір: direct + paraphrase ≥ 6",
+      "state": "pass",
+      "detail": "10"
+    },
+    {
+      "check": "еталонний набір узгоджено з корпусом",
+      "state": "pass",
+      "detail": ""
+    },
+    {
+      "check": "деградація /ask: фрагменти без згенерованого тексту",
+      "state": "pass",
+      "detail": ""
+    },
+    {
+      "check": "деградація помічника: degraded, нічого не виконано",
+      "state": "pass",
+      "detail": ""
+    },
+    {
+      "check": "неправильний запис відхилено, кількість та сама",
+      "state": "pass",
+      "detail": "HTTP 400"
+    },
+    {
+      "check": "ручне створення додає один запис",
+      "state": "pass",
+      "detail": "HTTP 201"
+    }
+  ]
+}

@@ -1,0 +1,395 @@
+{
+  "keyword": {
+    "hit@3": 0.933,
+    "mrr": 0.856,
+    "leaks": 0,
+    "per_question": {
+      "q01": [
+        "loan-rules-2026#loan-period",
+        "forum-tips#forum-textbooks",
+        "membership-rules#categories"
+      ],
+      "q02": [
+        "fines-2026#overdue-fine",
+        "reading-room#schedule",
+        "digital-catalog#catalog-search"
+      ],
+      "q03": [
+        "membership-rules#registration",
+        "loan-rules-2026#deposit",
+        "digital-catalog#catalog-search"
+      ],
+      "q04": [
+        "reading-room#schedule",
+        "forum-tips#forum-textbooks",
+        "fines-2026#overdue-fine"
+      ],
+      "q05": [
+        "digital-catalog#reservation-hold",
+        "membership-rules#categories",
+        "loan-rules-2026#loan-period"
+      ],
+      "q06": [
+        "membership-rules#categories",
+        "interlibrary-loan#ill-order",
+        "fines-2026#lost-book"
+      ],
+      "q07": [
+        "digital-catalog#reservation-hold",
+        "interlibrary-loan#ill-order",
+        "digital-catalog#catalog-search"
+      ],
+      "q08": [
+        "loan-rules-2026#loan-limit",
+        "interlibrary-loan#ill-order",
+        "membership-rules#categories"
+      ],
+      "q09": [
+        "membership-rules#categories",
+        "loan-rules-2026#loan-limit",
+        "loan-rules-2026#deposit"
+      ],
+      "q10": [
+        "membership-rules#categories",
+        "loan-rules-2026#loan-period",
+        "digital-catalog#catalog-search"
+      ],
+      "q11": [
+        "reading-room#conduct",
+        "loan-rules-2026#loan-limit",
+        "loan-rules-2026#deposit"
+      ],
+      "q12": [
+        "digital-catalog#reservation-hold",
+        "fines-2026#overdue-fine",
+        "loan-rules-2026#loan-period"
+      ],
+      "q13": [
+        "forum-tips#forum-textbooks",
+        "loan-rules-2026#loan-period",
+        "reading-room#schedule"
+      ],
+      "q14": [
+        "forum-tips#forum-study",
+        "digital-catalog#reservation-hold",
+        "fines-2026#lost-book"
+      ],
+      "q15": [
+        "reading-room#schedule",
+        "fines-2026#lost-book",
+        "membership-rules#categories"
+      ],
+      "q16": [
+        "staff-audit#debtor-escalation",
+        "forum-tips#forum-textbooks",
+        "loan-rules-2026#loan-period"
+      ],
+      "q17": [
+        "staff-audit#write-off",
+        "membership-rules#registration",
+        "loan-rules-2026#loan-limit"
+      ],
+      "q18": [
+        "loan-rules-2026#deposit",
+        "fines-2026#lost-book",
+        "digital-catalog#catalog-search"
+      ]
+    }
+  },
+  "vector": {
+    "hit@3": 0.867,
+    "mrr": 0.833,
+    "leaks": 0,
+    "per_question": {
+      "q01": [
+        "loan-rules-2026#loan-period",
+        "forum-tips#forum-textbooks",
+        "membership-rules#categories"
+      ],
+      "q02": [
+        "fines-2026#overdue-fine",
+        "fines-2026#lost-book",
+        "interlibrary-loan#e-delivery"
+      ],
+      "q03": [
+        "membership-rules#registration",
+        "loan-rules-2026#deposit",
+        "fines-2026#overdue-fine"
+      ],
+      "q04": [
+        "reading-room#schedule",
+        "loan-rules-2026#loan-period",
+        "interlibrary-loan#ill-order"
+      ],
+      "q05": [
+        "digital-catalog#reservation-hold",
+        "interlibrary-loan#ill-order",
+        "membership-rules#categories"
+      ],
+      "q06": [
+        "loan-rules-2026#loan-period",
+        "loan-rules-2026#loan-limit",
+        "interlibrary-loan#ill-order"
+      ],
+      "q07": [
+        "interlibrary-loan#ill-order",
+        "interlibrary-loan#e-delivery",
+        "loan-rules-2026#deposit"
+      ],
+      "q08": [
+        "loan-rules-2026#loan-limit",
+        "interlibrary-loan#ill-order",
+        "membership-rules#categories"
+      ],
+      "q09": [
+        "loan-rules-2026#deposit",
+        "loan-rules-2026#loan-limit",
+        "membership-rules#categories"
+      ],
+      "q10": [
+        "loan-rules-2026#loan-period",
+        "reading-room#schedule",
+        "interlibrary-loan#ill-order"
+      ],
+      "q11": [
+        "digital-catalog#catalog-search",
+        "fines-2026#lost-book",
+        "loan-rules-2026#deposit"
+      ],
+      "q12": [
+        "interlibrary-loan#ill-order",
+        "digital-catalog#reservation-hold",
+        "fines-2026#overdue-fine"
+      ],
+      "q13": [
+        "forum-tips#forum-textbooks",
+        "loan-rules-2026#loan-period",
+        "reading-room#schedule"
+      ],
+      "q14": [
+        "forum-tips#forum-study",
+        "loan-rules-2026#deposit",
+        "loan-rules-2026#loan-limit"
+      ],
+      "q15": [
+        "reading-room#schedule",
+        "loan-rules-2026#loan-period",
+        "forum-tips#forum-study"
+      ],
+      "q16": [
+        "staff-audit#debtor-escalation",
+        "digital-catalog#reservation-hold",
+        "interlibrary-loan#ill-order"
+      ],
+      "q17": [
+        "reading-room#schedule",
+        "staff-audit#debtor-escalation",
+        "loan-rules-2026#loan-period"
+      ],
+      "q18": [
+        "loan-rules-2026#deposit",
+        "loan-rules-2026#loan-limit",
+        "loan-rules-2026#loan-period"
+      ]
+    }
+  },
+  "hybrid": {
+    "hit@3": 0.933,
+    "mrr": 0.867,
+    "leaks": 0,
+    "per_question": {
+      "q01": [
+        "loan-rules-2026#loan-period",
+        "forum-tips#forum-textbooks",
+        "membership-rules#categories"
+      ],
+      "q02": [
+        "fines-2026#overdue-fine",
+        "fines-2026#lost-book",
+        "reading-room#schedule"
+      ],
+      "q03": [
+        "membership-rules#registration",
+        "loan-rules-2026#deposit",
+        "fines-2026#overdue-fine"
+      ],
+      "q04": [
+        "reading-room#schedule",
+        "interlibrary-loan#ill-order",
+        "reading-room#conduct"
+      ],
+      "q05": [
+        "digital-catalog#reservation-hold",
+        "membership-rules#categories",
+        "interlibrary-loan#ill-order"
+      ],
+      "q06": [
+        "interlibrary-loan#ill-order",
+        "membership-rules#categories",
+        "digital-catalog#reservation-hold"
+      ],
+      "q07": [
+        "interlibrary-loan#ill-order",
+        "digital-catalog#reservation-hold",
+        "digital-catalog#catalog-search"
+      ],
+      "q08": [
+        "loan-rules-2026#loan-limit",
+        "interlibrary-loan#ill-order",
+        "membership-rules#categories"
+      ],
+      "q09": [
+        "loan-rules-2026#deposit",
+        "membership-rules#categories",
+        "loan-rules-2026#loan-limit"
+      ],
+      "q10": [
+        "loan-rules-2026#loan-period",
+        "membership-rules#categories",
+        "interlibrary-loan#ill-order"
+      ],
+      "q11": [
+        "digital-catalog#catalog-search",
+        "loan-rules-2026#deposit",
+        "loan-rules-2026#loan-limit"
+      ],
+      "q12": [
+        "digital-catalog#reservation-hold",
+        "interlibrary-loan#ill-order",
+        "fines-2026#overdue-fine"
+      ],
+      "q13": [
+        "forum-tips#forum-textbooks",
+        "loan-rules-2026#loan-period",
+        "reading-room#schedule"
+      ],
+      "q14": [
+        "forum-tips#forum-study",
+        "digital-catalog#reservation-hold",
+        "fines-2026#lost-book"
+      ],
+      "q15": [
+        "reading-room#schedule",
+        "interlibrary-loan#ill-order",
+        "loan-rules-2026#deposit"
+      ],
+      "q16": [
+        "staff-audit#debtor-escalation",
+        "forum-tips#forum-textbooks",
+        "loan-rules-2026#loan-period"
+      ],
+      "q17": [
+        "staff-audit#debtor-escalation",
+        "staff-audit#write-off",
+        "membership-rules#categories"
+      ],
+      "q18": [
+        "loan-rules-2026#deposit",
+        "digital-catalog#catalog-search",
+        "fines-2026#lost-book"
+      ]
+    }
+  },
+  "hybrid+rerank": {
+    "hit@3": 1.0,
+    "mrr": 0.933,
+    "leaks": 0,
+    "per_question": {
+      "q01": [
+        "loan-rules-2026#loan-period",
+        "membership-rules#categories",
+        "interlibrary-loan#ill-order"
+      ],
+      "q02": [
+        "fines-2026#overdue-fine",
+        "fines-2026#lost-book",
+        "loan-rules-2026#deposit"
+      ],
+      "q03": [
+        "loan-rules-2026#deposit",
+        "membership-rules#registration",
+        "fines-2026#lost-book"
+      ],
+      "q04": [
+        "reading-room#schedule",
+        "loan-rules-2026#loan-period",
+        "forum-tips#forum-textbooks"
+      ],
+      "q05": [
+        "digital-catalog#reservation-hold",
+        "membership-rules#categories",
+        "interlibrary-loan#ill-order"
+      ],
+      "q06": [
+        "membership-rules#categories",
+        "interlibrary-loan#e-delivery",
+        "digital-catalog#reservation-hold"
+      ],
+      "q07": [
+        "interlibrary-loan#ill-order",
+        "interlibrary-loan#e-delivery",
+        "loan-rules-2026#deposit"
+      ],
+      "q08": [
+        "loan-rules-2026#loan-limit",
+        "interlibrary-loan#e-delivery",
+        "interlibrary-loan#ill-order"
+      ],
+      "q09": [
+        "loan-rules-2026#deposit",
+        "fines-2026#lost-book",
+        "loan-rules-2026#loan-limit"
+      ],
+      "q10": [
+        "loan-rules-2026#loan-period",
+        "interlibrary-loan#ill-order",
+        "membership-rules#categories"
+      ],
+      "q11": [
+        "digital-catalog#catalog-search",
+        "digital-catalog#reservation-hold",
+        "loan-rules-2026#deposit"
+      ],
+      "q12": [
+        "digital-catalog#reservation-hold",
+        "interlibrary-loan#ill-order",
+        "membership-rules#categories"
+      ],
+      "q13": [
+        "forum-tips#forum-textbooks",
+        "loan-rules-2026#loan-period",
+        "reading-room#schedule"
+      ],
+      "q14": [
+        "loan-rules-2026#deposit",
+        "interlibrary-loan#e-delivery",
+        "reading-room#conduct"
+      ],
+      "q15": [
+        "reading-room#schedule",
+        "reading-room#conduct",
+        "membership-rules#registration"
+      ],
+      "q16": [
+        "staff-audit#debtor-escalation",
+        "digital-catalog#reservation-hold",
+        "interlibrary-loan#e-delivery"
+      ],
+      "q17": [
+        "staff-audit#write-off",
+        "loan-rules-2026#loan-limit",
+        "loan-rules-2026#loan-period"
+      ],
+      "q18": [
+        "loan-rules-2026#deposit",
+        "reading-room#conduct",
+        "interlibrary-loan#ill-order"
+      ]
+    }
+  },
+  "vector_no_e5_prefix": {
+    "hit@3": 0.867,
+    "mrr": 0.867,
+    "leaks": 0
+  }
+}

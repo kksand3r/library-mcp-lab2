@@ -1,0 +1,12 @@
+{
+  "doc_id": "library-loan-policy",
+  "version": "2026.2",
+  "effective_from": "2026-09-01",
+  "textbook_loan_days": 21,
+  "fiction_loan_days": 30,
+  "periodical_loan_days": 7,
+  "guest_deposit_uah": 500,
+  "daily_fine_uah": 15,
+  "rare_home_loan": false,
+  "online_renewal_days": 7
+}

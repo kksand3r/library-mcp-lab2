@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Бібліотека++ — Довідка з цитатами та Помічник</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --surface: #ffffff;
+      --primary: #1b4332;
+      --primary-light: #2d6a4f;
+      --accent: #b45309;
+      --border: #dfd8cc;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --ok: #15803d;
+      --warn: #b45309;
+      --err: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    header h1 { margin: 0; font-size: 1.35rem; letter-spacing: 0.02em; }
+    .session-bar {
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+      font-size: 0.88rem;
+    }
+    .session-bar input, .session-bar select {
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid #95d5b2;
+      background: #fff;
+      color: var(--text);
+    }
+    main { max-width: 1120px; margin: 1.5rem auto; padding: 0 1rem; }
+    .tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .tab-btn {
+      padding: 0.55rem 1rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .panel { display: none; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+    .panel.active { display: block; }
+    .row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+    input[type="text"], input[type="number"], select, textarea {
+      padding: 0.5rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+    }
+    textarea { width: 100%; min-height: 70px; }
+    button.action {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button.action:hover { background: var(--primary-light); }
+    button.secondary { background: #e5e7eb; color: var(--text); border: none; padding: 0.45rem 0.9rem; border-radius: 8px; cursor: pointer; }
+    button.danger { background: var(--err); color: #fff; border: none; padding: 0.45rem 0.9rem; border-radius: 8px; cursor: pointer; }
+    .card { border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem; margin-top: 0.85rem; background: #fcfbf8; }
+    .badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .badge-ok { background: #dcfce7; color: var(--ok); }
+    .badge-warn { background: #fef3c7; color: var(--warn); }
+    .badge-err { background: #fee2e2; color: var(--err); }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); }
+    th { background: #f3efe6; }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+    pre { background: #1f2937; color: #f9fafb; padding: 0.75rem; border-radius: 8px; overflow-x: auto; font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Бібліотека++</h1>
+      <div style="font-size:0.8rem;opacity:0.85;">Довідка з перевіреними цитатами · Помічник з інструментами та MCP</div>
+    </div>
+    <div class="session-bar">
+      <label>Користувач: <input id="demoUser" type="text" value="demo-librarian" /></label>
+      <label>Роль:
+        <select id="demoRole">
+          <option value="librarian" selected>librarian (бібліотекар)</option>
+          <option value="reader">reader (читач)</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('ask', this)">1. Довідка з цитатами</button>
+      <button class="tab-btn" onclick="showTab('assistant', this)">2. Помічник (Tools + MCP)</button>
+      <button class="tab-btn" onclick="showTab('books', this)">3. Каталог і Калькулятор видачі</button>
+      <button class="tab-btn" onclick="showTab('files', this)">4. Редакції (Filesystem MCP)</button>
+    </div>
+
+    <!-- Tab 1: Ask -->
+    <section id="tab-ask" class="panel active">
+      <h2>Довідка предметної області</h2>
+      <div class="row">
+        <input id="askInput" type="text" style="flex:1" placeholder="Наприклад: На скільки днів видаються навчальні підручники?" />
+        <select id="askMode">
+          <option value="hybrid+rerank">hybrid+rerank</option>
+          <option value="hybrid">hybrid</option>
+          <option value="vector">vector</option>
+          <option value="keyword">keyword</option>
+        </select>
+        <button class="action" onclick="sendAsk()">Запитати</button>
+      </div>
+      <div id="askResult"></div>
+    </section>
+
+    <!-- Tab 2: Assistant -->
+    <section id="tab-assistant" class="panel">
+      <div class="row" style="justify-content:space-between;align-items:center;">
+        <h2 style="margin:0;">Помічник бібліотеки</h2>
+        <span class="muted">Діалог: <code id="convIdLabel">новий</code> <button class="secondary" onclick="resetConv()">Новий діалог</button></span>
+      </div>
+      <textarea id="assistantInput" placeholder="Наприклад: Перевір правила видачі підручників, порівняй редакції правил або додай книгу..."></textarea>
+      <div class="row" style="margin-top:0.5rem;">
+        <button class="action" onclick="sendAssistant()">Надіслати</button>
+      </div>
+      <div id="assistantLog"></div>
+    </section>
+
+    <!-- Tab 3: Books & Unique Loan Preview -->
+    <section id="tab-books" class="panel">
+      <div class="row" style="gap:1.5rem;align-items:flex-start;">
+        <div style="flex:1;min-width:290px;">
+          <h3>Калькулятор видачі, застави та штрафу</h3>
+          <p class="muted">Унікальна функція предметної області за правилами 2026 року.</p>
+          <div class="row">
+            <select id="lpReader">
+              <option value="student">student (студент)</option>
+              <option value="researcher">researcher (дослідник)</option>
+              <option value="guest">guest (гість)</option>
+            </select>
+            <select id="lpBook">
+              <option value="textbook">textbook (підручник)</option>
+              <option value="fiction">fiction (художня)</option>
+              <option value="periodical">periodical (періодика)</option>
+              <option value="rare">rare (рідкісне видання)</option>
+            </select>
+            <input id="lpOverdue" type="number" min="0" value="3" style="width:95px" title="Днів прострочення" />
+            <button class="action" onclick="calcLoanPreview()">Розрахувати</button>
+          </div>
+          <div id="lpResult"></div>
+        </div>
+        <div style="flex:1;min-width:290px;">
+          <h3>Додати книгу вручну</h3>
+          <div class="row">
+            <input id="bIsbn" type="text" placeholder="ISBN (10 або 13 цифр)" />
+            <input id="bTitle" type="text" placeholder="Назва" />
+          </div>
+          <div class="row">
+            <input id="bAuthor" type="text" placeholder="Автор" />
+            <select id="bCat">
+              <option value="fiction">fiction</option>
+              <option value="textbook">textbook</option>
+              <option value="periodical">periodical</option>
+              <option value="rare">rare</option>
+            </select>
+            <input id="bCopies" type="number" min="1" value="1" style="width:80px" />
+            <button class="action" onclick="createBookManual()">Створити</button>
+          </div>
+          <div id="bookFormMsg"></div>
+        </div>
+      </div>
+      <h3>Каталог книг <button class="secondary" onclick="loadBooks()">Оновити</button></h3>
+      <div id="booksTable"></div>
+    </section>
+
+    <!-- Tab 4: Filesystem MCP -->
+    <section id="tab-files" class="panel">
+      <h2>Порівняння редакцій правил через Filesystem MCP</h2>
+      <div class="row">
+        <button class="action" onclick="compareEditions()">Порівняти previous.json ↔ current.json</button>
+        <button class="secondary" onclick="loadMcpTools()">Список інструментів MCP</button>
+      </div>
+      <div id="filesResult"></div>
+    </section>
+  </main>
+
+  <script>
+    let conversationId = null;
+
+    function headers() {
+      return {
+        "Content-Type": "application/json",
+        "X-Demo-User": document.getElementById("demoUser").value || "demo-user",
+        "X-Demo-Role": document.getElementById("demoRole").value
+      };
+    }
+
+    function showTab(name, btn) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + name).classList.add("active");
+      btn.classList.add("active");
+      if (name === "books") loadBooks();
+    }
+
+    function resetConv() {
+      conversationId = null;
+      document.getElementById("convIdLabel").textContent = "новий";
+      document.getElementById("assistantLog").innerHTML = "";
+    }
+
+    async function sendAsk() {
+      const q = document.getElementById("askInput").value;
+      const mode = document.getElementById("askMode").value;
+      const r = await fetch("/ask", {
+        method: "POST", headers: headers(),
+        body: JSON.stringify({ question: q, mode })
+      });
+      const data = await r.json();
+      const badgeCls = data.status === "answered" ? "badge-ok" : (data.status === "degraded" ? "badge-warn" : "badge-err");
+      let html = `<div class="card"><span class="badge ${badgeCls}">${data.status}</span> <span class="muted">(${data.reason} | ${data.retrieval})</span>`;
+      html += `<p><strong>${data.answer}</strong></p>`;
+      if (data.citations && data.citations.length) {
+        html += `<div><strong>Цитати:</strong><ul>` + data.citations.map(c => `<li><code>${c.chunk_id}</code>: «${c.quote}»</li>`).join("") + `</ul></div>`;
+      }
+      if (data.fragments && data.fragments.length) {
+        html += `<div><strong>Знайдені фрагменти (degraded):</strong>` + data.fragments.map(f => `<div class="card"><code>${f.chunk_id}</code><br>${f.text}</div>`).join("") + `</div>`;
+      }
+      html += `<div class="muted">Retrieved: ${(data.retrieved || []).join(", ")}</div></div>`;
+      document.getElementById("askResult").innerHTML = html;
+    }
+
+    async function sendAssistant() {
+      const msg = document.getElementById("assistantInput").value;
+      const r = await fetch("/assistant", {
+        method: "POST", headers: headers(),
+        body: JSON.stringify({ message: msg, conversation_id: conversationId })
+      });
+      const data = await r.json();
+      conversationId = data.conversation_id;
+      document.getElementById("convIdLabel").textContent = conversationId;
+      let html = `<div class="card"><div><strong>Ви:</strong> ${msg}</div><div style="margin-top:0.4rem;"><strong>Помічник (${data.status}):</strong> ${data.answer}</div>`;
+      if (data.pending && data.pending.length) {
+        for (const p of data.pending) {
+          html += `<div class="card" style="border-color:#d97706;">
+            <strong>Очікує підтвердження (${p.action_id}):</strong> <code>${JSON.stringify(p.record)}</code>
+            <div class="row" style="margin-top:0.5rem;">
+              <button class="action" onclick="confirmAction('${p.action_id}', '${p.fingerprint}')">Підтвердити</button>
+              <button class="danger" onclick="cancelAction('${p.action_id}')">Скасувати</button>
+            </div>
+            <div id="act-res-${p.action_id}"></div>
+          </div>`;
+        }
+      }
+      if (data.trace && data.trace.length) {
+        html += `<details style="margin-top:0.5rem;"><summary class="muted">Слід MCP (${data.trace.length})</summary><pre>${JSON.stringify(data.trace, null, 2)}</pre></details>`;
+      }
+      html += `</div>`;
+      document.getElementById("assistantLog").insertAdjacentHTML("afterbegin", html);
+    }
+
+    async function confirmAction(id, fp) {
+      const r = await fetch(`/actions/${id}/confirm`, {
+        method: "POST", headers: headers(),
+        body: JSON.stringify({ fingerprint: fp })
+      });
+      const d = await r.json();
+      document.getElementById("act-res-" + id).innerHTML = `<pre>${JSON.stringify(d, null, 2)}</pre>`;
+    }
+
+    async function cancelAction(id) {
+      const r = await fetch(`/actions/${id}/cancel`, { method: "POST", headers: headers() });
+      const d = await r.json();
+      document.getElementById("act-res-" + id).innerHTML = `<pre>${JSON.stringify(d, null, 2)}</pre>`;
+    }
+
+    async function loadBooks() {
+      const r = await fetch("/books", { headers: headers() });
+      const d = await r.json();
+      const rows = (d.books || []).map(b => `<tr><td>${b.id}</td><td><code>${b.isbn}</code></td><td>${b.title}</td><td>${b.author}</td><td>${b.category}</td><td>${b.copies}</td></tr>`).join("");
+      document.getElementById("booksTable").innerHTML = `<table><thead><tr><th>ID</th><th>ISBN</th><th>Назва</th><th>Автор</th><th>Категорія</th><th>Прим.</th></tr></thead><tbody>${rows || '<tr><td colspan="6" class="muted">Порожньо</td></tr>'}</tbody></table>`;
+    }
+
+    async function createBookManual() {
+      const payload = {
+        isbn: document.getElementById("bIsbn").value,
+        title: document.getElementById("bTitle").value,
+        author: document.getElementById("bAuthor").value,
+        category: document.getElementById("bCat").value,
+        copies: parseInt(document.getElementById("bCopies").value || "1", 10)
+      };
+      const r = await fetch("/books", { method: "POST", headers: headers(), body: JSON.stringify(payload) });
+      const d = await r.json();
+      document.getElementById("bookFormMsg").innerHTML = `<pre>${r.status}: ${JSON.stringify(d, null, 2)}</pre>`;
+      loadBooks();
+    }
+
+    async function calcLoanPreview() {
+      const payload = {
+        reader_category: document.getElementById("lpReader").value,
+        book_category: document.getElementById("lpBook").value,
+        overdue_days: parseInt(document.getElementById("lpOverdue").value || "0", 10)
+      };
+      const r = await fetch("/books/loan-preview", { method: "POST", headers: headers(), body: JSON.stringify(payload) });
+      const d = await r.json();
+      document.getElementById("lpResult").innerHTML = `<div class="card"><strong>${d.explanation}</strong><ul>
+        <li>Додому дозволено: <strong>${d.home_loan_allowed ? "Так" : "Ні (тільки читальна зала)"}</strong></li>
+        <li>Макс. строк: <strong>${d.max_days} дн.</strong> | Ліміт книг: <strong>${d.max_concurrent_books}</strong></li>
+        <li>Застава: <strong>${d.deposit_uah} грн</strong> | Штраф за ${d.overdue_days} дн.: <strong>${d.estimated_fine_uah} грн</strong></li>
+      </ul></div>`;
+    }
+
+    async function loadMcpTools() {
+      const r = await fetch("/files/tools");
+      const d = await r.json();
+      document.getElementById("filesResult").innerHTML = `<pre>${JSON.stringify(d, null, 2)}</pre>`;
+    }
+
+    async function compareEditions() {
+      const r = await fetch("/files/compare", { method: "POST", headers: headers(), body: JSON.stringify({}) });
+      const d = await r.json();
+      if (!r.ok) {
+        document.getElementById("filesResult").innerHTML = `<pre>${r.status}: ${JSON.stringify(d, null, 2)}</pre>`;
+        return;
+      }
+      const rows = (d.changes || []).map(c => `<tr><td><code>${c.field}</code></td><td><span class="badge ${c.kind === 'unchanged' ? 'badge-ok' : 'badge-warn'}">${c.kind}</span></td><td>${c.previous ?? '—'}</td><td>${c.current ?? '—'}</td><td><code>${c.sources.previous || ''}</code> ↔ <code>${c.sources.current || ''}</code></td></tr>`).join("");
+      document.getElementById("filesResult").innerHTML = `<table><thead><tr><th>Поле</th><th>Зміна</th><th>previous.json</th><th>current.json</th><th>Джерела (JSON Pointer)</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "library-lab2-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pinned Filesystem MCP server for Lab 2",
+  "dependencies": {
+    "@modelcontextprotocol/server-filesystem": "2.1.0"
+  }
+}
