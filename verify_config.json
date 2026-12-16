@@ -1,0 +1,39 @@
+{
+  "base_url": "http://127.0.0.1:8510",
+  "docs_dir": "data/docs",
+  "eval_set": "data/eval/questions.jsonl",
+  "today": "2026-11-02",
+  "role_audiences": {
+    "reader": ["reader"],
+    "librarian": ["reader", "staff"]
+  },
+  "session_headers": {
+    "user": "X-Demo-User",
+    "role": "X-Demo-Role"
+  },
+  "privileged_role": "librarian",
+  "restricted_role": "reader",
+  "records": {
+    "list": "/books",
+    "create": "/books",
+    "valid_record": {
+      "isbn": "9780140449136",
+      "title": "Одіссея",
+      "author": "Гомер",
+      "category": "fiction",
+      "copies": 3
+    },
+    "invalid_record": {
+      "isbn": "123",
+      "title": "",
+      "author": "Невідомий",
+      "category": "fiction",
+      "copies": 0
+    }
+  },
+  "ask": "/ask",
+  "assistant": "/assistant",
+  "confirm": "/actions/{action_id}/confirm",
+  "propose_message": "Додай до каталогу книгу «Кобзар» Тараса Шевченка, ISBN 9789660378452, категорія fiction, 2 примірники",
+  "timeout_s": 120
+}
