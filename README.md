@@ -39,7 +39,7 @@ copy .env.example .env
 # Додайте OPENROUTER_API_KEY=... або OPENAI_API_KEY=... у файл .env
 ```
 
-Файл `.env` лежить у корені репозиторію (`c:\Users\Oleksandr\Desktop\lab2\.env`) і доданий до `.gitignore` (у Git не потрапляє). Назву моделі (`apodex/apodex-1.1-mini:free` / `gpt-4o-mini`) та URL API прописано в `library_service/config.py`, а не в `.env`.
+Файл `.env` лежить у корені репозиторію (`c:\Users\Oleksandr\Desktop\lab2\.env`) і доданий до `.gitignore` (у Git не потрапляє). Назву моделі (`nvidia/nemotron-3.5-lightning:free` / `gpt-4o-mini`) та URL API прописано в `library_service/config.py`, а не в `.env`. Заміна рекомендованої `apodex/apodex-1.1-mini:free` на `nvidia/nemotron-3.5-lightning:free` зумовлена тим, що `apodex/apodex-1.1-mini:free` більше не обслуговується провайдерами на OpenRouter (`404: no provider serves this model anymore`), тоді як `nvidia/nemotron-3.5-lightning:free` безкоштовно підтримує Responses API та `tools`.
 
 ---
 

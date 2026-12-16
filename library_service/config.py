@@ -34,7 +34,7 @@ class Settings:
 
     # LLM provider config (model and URL live in code, NOT in .env)
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
-    openrouter_model: str = "apodex/apodex-1.1-mini:free"
+    openrouter_model: str = "nvidia/nemotron-3.5-lightning:free"
     openai_model: str = "gpt-4o-mini"
     llm_timeout_s: float = 20.0
     llm_max_retries: int = 1
